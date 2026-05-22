@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2 class="titulo">Carrito de compras</h2>
+
+{% if productos_carrito %}
+
+<section class="carrito">
+
+    {% for producto in productos_carrito %}
+
+    <div class="item-carrito">
+        <img src="{{ url_for('static', filename='img/' + producto.imagen) }}" alt="{{ producto.nombre }}">
+
+        <div>
+            <h3>{{ producto.nombre }}</h3>
+            <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+            <p><strong>Precio:</strong> ${{ "{:,}".format(producto.precio).replace(",", ".") }}</p>
+
+            <a class="boton eliminar" href="{{ url_for('eliminar_carrito', id_producto=producto.id) }}">
+                Eliminar
+            </a>
+        </div>
+    </div>
+
+    {% endfor %}
+
+    <div class="resumen-carrito">
+        <h3>Total: ${{ "{:,}".format(total).replace(",", ".") }}</h3>
+
+        <a class="boton" href="{{ url_for('pedido') }}">
+            Finalizar pedido
+        </a>
+
+        <a class="boton secundario" href="{{ url_for('vaciar_carrito') }}">
+            Vaciar carrito
+        </a>
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="mensaje">
+    <h3>Tu carrito está vacío</h3>
+    <p>Agrega alguna espada decorativa desde el catálogo.</p>
+
+    <a class="boton" href="{{ url_for('mostrar_productos') }}">
+        Ir al catálogo
+    </a>
+</section>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2 class="titulo">Catálogo de productos</h2>
+
+<section class="contenedor-productos">
+
+    {% for producto in productos %}
+
+    <div class="tarjeta-producto">
+        <img src="{{ url_for('static', filename='img/' + producto.imagen) }}" alt="{{ producto.nombre }}">
+
+        <div class="contenido-tarjeta">
+            <h3>{{ producto.nombre }}</h3>
+            <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+            <p><strong>Precio:</strong> ${{ "{:,}".format(producto.precio).replace(",", ".") }}</p>
+
+            <a class="boton" href="{{ url_for('detalle_producto', id_producto=producto.id) }}">
+                Ver detalle
+            </a>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<section class="hero">
+    <div class="hero-contenido">
+        <h2>Bienvenido a la tienda más épica de armas decorativas</h2>
+
+        <p>
+            Explora una colección ficticia de katanas, espadas, etc de animes y
+            videojuegos.
+        </p>
+
+        <a class="boton" href="{{ url_for('mostrar_productos') }}">
+            Ver catálogo
+        </a>
+    </div>
+</section>
+
+<section class="seccion-info">
+    <h2>¿Qué encontrarás?</h2>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Armas de anime</h3>
+            <p>Diseños inspirados en personajes y estilos visuales de series animadas.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Armas de videojuegos</h3>
+            <p>Modelos decorativos inspirados en aventuras, guerreros y mundos fantásticos.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<section class="confirmacion">
+
+    <h2>Pedido realizado con éxito</h2>
+
+    <p>Gracias, <strong>{{ nombre }}</strong>.</p>
+
+    <p>
+        Tu pedido ha sido registrado correctamente.
+    </p>
+
+    <div class="datos-confirmacion">
+        <p><strong>Correo:</strong> {{ correo }}</p>
+        <p><strong>Dirección:</strong> {{ direccion }}</p>
+    </div>
+
+    <a class="boton" href="{{ url_for('inicio') }}">
+        Volver al inicio
+    </a>
+
+</section>
+
+{% endblock %}

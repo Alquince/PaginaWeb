@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fantastic Sword</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>SmartSword</h1>
+            <p>Artículos decorativos y de colección</p>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('mostrar_productos') }}">Catálogo</a>
+            <a href="{{ url_for('ver_carrito') }}">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Tienda de artículos decorativos y de colección</p>
+    </footer>
+
+</body>
+</html>
